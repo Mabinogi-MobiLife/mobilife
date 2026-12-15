@@ -13,7 +13,7 @@ description: 마비노기 · 마비노기 모바일 연주 악보(MML)를 만들
 2. 악보를 연다(`mml_studio_open`):
    - 음원으로 시작: 사용자가 준 **음원 파일 https 주소**로 `sheet_convert_start` → `sheet_convert_status` 가 `ready` 가 될 때까지 기다렸다가 그 `job_id` 로 연다. 영상 사이트 링크는 받지 않는다 — 파일 주소를 달라고 한다.
    - 사용자가 MML 을 붙여 넣었으면 `mml` 로, 새로 쓰면 빈 악보로 연다. 게임(모바일/PC)을 모르면 모바일.
-   - 이미 만든 악보는 `mml_studio_list` 에서 고른다.
+   - 이미 만든 악보는 `mml_studio_list` 에서 고른다(`query` 로 곡명 검색, 평가 낮은 악보는 `sort: rating_low`).
 3. `mml_studio_read`(overview)로 트랙 · 악기 · 마디 수 · 템포 · 글자 수를 먼저 본다.
 
 ## 고치기
@@ -21,12 +21,16 @@ description: 마비노기 · 마비노기 모바일 연주 악보(MML)를 만들
 - **읽고 고친다.** 고칠 구간을 `mml_studio_read`(bars)로 먼저 읽는다(한 번에 32마디까지). 읽지 않은 마디를 짐작해서 덮어쓰지 않는다.
 - 한 번의 요청은 `mml_studio_edit` 한 번에 묶는다 — 연산 묶음은 통째로 적용되거나 통째로 거절된다. 거절되면 메시지의 연산 번호와 까닭을 보고 그 연산만 고쳐 다시 보낸다.
 - 다른 곳(사용자 화면)에서 동시에 고칠 수 있으니, 읽은 뒤 고칠 때는 읽은 `revision` 을 `base_revision` 으로 준다. `stale` 이면 다시 읽는다.
-- 범위 연산(`transpose` · `velocity` · `fit_range` · `quantize` · `remove_short` · `copy_bars` · `clear_bars`)으로 될 일은 마디를 새로 쓰지 말고 그 연산을 쓴다.
-- 결과의 `warnings`(글자 수 초과 · 게임 검증 실패 · 악기 음역 밖)는 사용자에게 그대로 알리고, 고칠 수 있으면 이어서 고친다.
+- 범위 연산(`transpose` · `velocity` · `velocity_ramp` · `fit_range` · `quantize` · `remove_short` · `copy_bars` · `clear_bars`)으로 될 일은 마디를 새로 쓰지 말고 그 연산을 쓴다. 범위는 `from_beat` · `to_beat` 로 박 단위까지 좁힌다.
+- 파트 사이로 음을 옮길 때는 마디를 다시 쓰지 말고 `move_notes`(음역 · `pick: top/bottom` 으로 고르기) · `merge_tracks` · `swap_bars` 를 쓴다. 같은 마디를 여러 번 붙일 때는 `copy_bars` 의 `times`.
+- 확신이 없는 큰 편집은 `dry_run` 으로 먼저 보내 `changed`(바뀐 마디의 결과 조각)와 `warnings` 를 본 뒤 적용한다.
+- 결과의 `changed` 로 의도대로 바뀌었는지 확인한다. `warnings`(글자 수 초과 · 게임 검증 실패 · 악기 음역 밖 · 옥타브 실수로 보이는 음 · 반음으로 부딪히는 음)는 사용자에게 알리고, 고칠 수 있으면 이어서 고친다.
+- 무엇이 바뀌었는지 사용자가 물으면 `mml_studio_diff` 로 기록끼리 맞대어 본다.
 
 ## 편곡 · 최적화 (모바일)
 
 - 게임 파트는 **멜로디 하나 + 화음 다섯, 파트마다 2400자**. 넘으면 게임에 안 들어간다. `mml_studio_analyze` 로 파트별 음 수 · 짧은 음 · 겹치는 음 · 음역 밖 음을 보고 무엇을 줄일지 정한다.
+- 멜로디가 어느 트랙에 있는지는 `mml_studio_analyze` 의 `sections`(구간별 멜로디 · 베이스 · 반주 어림) · `melody_moves`(멜로디가 넘어가는 마디)로 먼저 본다. 어림이므로 그 마디를 읽어 확인한다.
 - 글자를 줄이는 순서: 같은 음을 두 트랙이 겹쳐 치는 곳 정리 → 아주 짧은 장식음(`remove_short`) → 반주 패턴 단순화 → 트랙 합치기. 멜로디는 마지막까지 지킨다.
 - 화음 수를 줄일 때는 `mml_studio_analyze` 의 화음 추정을 보고 근음 · 3음을 남긴다.
 - 악기마다 음역이 있다(가이드 참고). 음역 밖 음은 게임이 옥타브를 옮겨 내므로 `fit_range` 로 미리 맞춘다.
