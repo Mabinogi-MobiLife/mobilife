@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mobilife",
-  "version": "0.3.20",
+  "version": "0.3.21",
   "description": "마비노기 모바일 팬 서비스 모비라이프(mabimobi.life) — 숙제도우미, 드레스룸 코디, 마이홈 배치, 데코 수집, 도감·거래소 시세, 랭킹·스텔라그램, 강화·마도저항 계산, 연주 악보 찾기와 MML 스튜디오(악보 변환 · 편곡)를 AI 에서 바로 씁니다.",
   "author": {
     "name": "MobiLife",
@@ -23,7 +23,7 @@
         "shortDescription": "마비노기 모바일 숙제·코디·시세·랭킹",
         "longDescription": "모비라이프 계정으로 연결하면 오늘 남은 숙제를 보고 체크하고, 드레스룸 코디와 마이홈 배치를 만들어 계정에 저장하고, 데코 수집 현황을 확인합니다. 도감 검색, 거래소 시세와 추이, 공지·이벤트·월드 상태, 공지 본문·수정 이력과 직업 밸런스 패치 이력, 랭킹(종합·전투력·어비스·나이트메어 드릴·길드)과 서버별 스텔라그램 순위, 각인 강화 비용과 마도저항 계획, 연주 악보도 물어볼 수 있습니다. 음원 파일을 연주 악보로 변환하고 게임 규칙에 맞게 편곡해 MML 스튜디오에서 바로 들어 볼 수 있습니다. 저장한 코디·배치는 모비라이프 사이트에서 3D 로 바로 열립니다.",
         "developerName": "MobiLife",
-        "category": "Lifestyle",
+        "category": "Entertainment",
         "capabilities": [
           "숙제 확인·체크",
           "코디 만들기·저장",

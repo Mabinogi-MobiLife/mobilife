@@ -35,14 +35,14 @@
 ### Claude Code
 
 ```
-claude plugin marketplace add <이 레포>/plugins
+claude plugin marketplace add Mabinogi-MobiLife/mobilife
 claude plugin install mobilife@mobilife
 ```
 
 ### Codex
 
 ```
-codex plugin marketplace add <이 레포>/plugins
+codex plugin marketplace add Mabinogi-MobiLife/mobilife
 ```
 
 ## 데이터
