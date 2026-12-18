@@ -22,6 +22,7 @@ description: 마비노기 · 마비노기 모바일 연주 악보(MML)를 만들
 
 - **읽고 고친다.** 고칠 구간을 `mml_studio_read`(bars)로 먼저 읽는다(한 번에 32마디까지). 읽지 않은 마디를 짐작해서 덮어쓰지 않는다.
 - 한 번의 요청은 `mml_studio_edit` 한 번에 묶는다 — 연산 묶음은 통째로 적용되거나 통째로 거절된다. 거절되면 메시지의 연산 번호와 까닭을 보고 그 연산만 고쳐 다시 보낸다.
+- `mml_studio_edit` 에는 `note` 로 무엇을 바꿨는지 사용자가 알아들을 한 줄(해요체, 마디 번호 · 연산 이름 없이)을 함께 준다 — 열어 둔 스튜디오 화면에 잠깐 뜬다.
 - 다른 곳(사용자 화면)에서 동시에 고칠 수 있으니, 읽은 뒤 고칠 때는 읽은 `revision` 을 `base_revision` 으로 준다. `stale` 이면 다시 읽는다.
 - 범위 연산(`transpose` · `velocity` · `velocity_ramp` · `fit_range` · `quantize` · `remove_short` · `copy_bars` · `clear_bars`)으로 될 일은 마디를 새로 쓰지 말고 그 연산을 쓴다. 범위는 `from_beat` · `to_beat` 로 박 단위까지 좁힌다.
 - 파트 사이로 음을 옮길 때는 마디를 다시 쓰지 말고 `move_notes`(음역 · `pick: top/bottom` 으로 고르기) · `merge_tracks` · `swap_bars` 를 쓴다. 같은 마디를 여러 번 붙일 때는 `copy_bars` 의 `times`.
