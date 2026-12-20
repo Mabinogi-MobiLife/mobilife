@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "mobilife",
+  "displayName": "모비라이프",
+  "version": "0.3.29",
+  "description": "마비노기 모바일 팬 서비스 모비라이프 — 숙제도우미, 드레스룸 코디, 마이홈 배치, 데코 수집, 도감·거래소 시세, 랭킹·스텔라그램, 강화·마도저항 계산, 연주 악보 찾기와 MML 스튜디오를 AI에서 바로 씁니다.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "오늘 남은 숙제 알려줘",
+    "검은 계열로 겨울 코디 하나 만들어 줘",
+    "전설 무기 룬 15강에서 20강까지 얼마 들어?"
+  ],
+  "author": {
+    "name": "MobiLife",
+    "email": "help@mabimobi.life",
+    "url": "https://mabimobi.life"
+  },
+  "homepage": "https://mabimobi.life/ai",
+  "repository": "https://github.com/Mabinogi-MobiLife/mobilife",
+  "license": "MIT",
+  "keywords": [
+    "mabinogi-mobile",
+    "dressroom",
+    "myhome",
+    "homework",
+    "mml"
+  ]
+}

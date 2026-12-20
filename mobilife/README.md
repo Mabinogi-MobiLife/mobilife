@@ -1,6 +1,6 @@
 # 모비라이프 플러그인
 
-마비노기 모바일 팬 서비스 [모비라이프](https://mabimobi.life)를 AI 에서 쓰는 플러그인입니다. 원격 MCP 서버 `https://mabimobi.life/mcp` 와 스킬 묶음으로 되어 있고, Claude(Claude Code·Claude 앱)와 OpenAI(ChatGPT·Codex) 양쪽에서 같은 폴더를 씁니다.
+마비노기 모바일 팬 서비스 [모비라이프](https://mabimobi.life)를 AI 에서 쓰는 플러그인입니다. 원격 MCP 서버 `https://mabimobi.life/mcp` 와 스킬 묶음으로 되어 있고, Claude(Claude Code·Claude 앱), OpenAI(ChatGPT·Codex), Google Antigravity 에서 같은 폴더를 씁니다.
 
 ## 할 수 있는 것
 
@@ -43,6 +43,12 @@ claude plugin install mobilife@mobilife
 
 ```
 codex plugin marketplace add Mabinogi-MobiLife/mobilife
+```
+
+### Antigravity
+
+```
+agy plugin install https://github.com/Mabinogi-MobiLife/mobilife/tree/main/mobilife
 ```
 
 ## 데이터
