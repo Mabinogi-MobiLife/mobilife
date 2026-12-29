@@ -1,6 +1,6 @@
 ---
 name: homework
-description: 모비라이프 숙제도우미에 등록한 마비노기 모바일 일일·주간 숙제를 요약하고, 사용자가 끝냈다고 말한 숙제를 체크한다. "오늘 뭐 남았어", "주간 숙제", "이거 다 했어 체크해 줘" 같은 말에 쓴다. 모비라이프 MCP 의 homework_today·homework_check 를 쓴다.
+description: 모비라이프 숙제도우미에 등록한 마비노기 모바일 일일·주간 숙제를 요약하고, 사용자가 끝냈다고 말한 숙제를 체크하고, 표에 올릴 숙제를 골라 준다. "오늘 뭐 남았어", "주간 숙제", "이거 다 했어 체크해 줘", "숙제 세팅해 줘" 같은 말에 쓴다. 모비라이프 MCP 의 homework_today·homework_check·homework_catalog·homework_setup 을 쓴다.
 ---
 
 # 숙제 루틴
@@ -20,6 +20,13 @@ description: 모비라이프 숙제도우미에 등록한 마비노기 모바일
 - `homework_check` 에 `homework_today` 결과의 `account_id`·`character_id`·`key` 를 그대로 넘긴다. 횟수 숙제는 `value` 로 횟수를, 다 했으면 `done=true` 만 준다. 되돌리기는 `done=false`.
 - 실패한 항목(다른 기기에서 그 사이 바뀜)은 `homework_today` 로 다시 보고 사용자에게 알린다.
 - 끝나면 체크한 것과 아직 남은 개수를 한 줄로 말한다.
+
+## 숙제를 고를 때
+
+- `homework_catalog` 로 찾는다. 무엇을 올릴지 추천해 달라면 `only_popular=true`(다른 유저가 많이 올린 숙제)에서 고른다.
+- 바꿀 것을 **전부 한 묶음**으로 `homework_setup` 에 넘긴다. 캐릭터를 비우면 전체 캐릭터다. 숙제마다 나눠 부르지 않는다.
+- 첫 호출은 저장하지 않는다. 돌아온 `changes` 를 캐릭터별로 묶어 보이고 **묶음 전체를 한 번에** 승인받는다.
+- 사용자가 좋다고 하면 같은 `items` 와 `confirm` 으로 다시 부른다. 대답 없이 저장하지 않는다. 일부만 원하면 묶음을 고쳐 미리보기부터 다시 한다.
 
 ## 하지 않는 것
 
