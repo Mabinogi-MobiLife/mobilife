@@ -46,7 +46,8 @@ description: 마비노기 모바일 캐릭터의 빌드·룬·장신구·스탯�
 
 1. `build_consult(character_name=...)` 기준선을 읽는다.
 2. 최상단 `priority_findings` (critical → warning → info)와 `canon_anchors` (강화 공유 슬롯 · 시즌 스킬 문턱)를 누락 없이 먼저 짚는다.
-3. `canon_sensitivity` (스탯 1순위 및 역전점), `soulstream_audit`, `gem_recommendations`, `original_rune_upgrade`, `runeword_plan`, `skill_specialization` 중 실제로 손볼 항목만 골라 **당장 바꿀 것(보유 최선) / 먹으면 좋은 것 / 완성 목표** 순으로 3~5개로 압축한다.
+3. `canon_sensitivity` (스탯 1순위 및 역전점), `soulstream_audit`, `gem_recommendations`, `original_rune_upgrade`, `transcend_upgrades` (장착 룬별 현재 초월 단계 · 다음 단계 상승률 · 재료), `runeword_plan`, `skill_specialization` 중 실제로 손볼 항목만 골라 **당장 바꿀 것(보유 최선) / 먹으면 좋은 것 / 완성 목표** 순으로 3~5개로 압축한다.
+4. 소울스트림 · 원형룬 · 초월은 모두 같은 기준의 상승률이므로 한 줄로 세워 비교한다. 도구가 낸 순위를 뒤집고 싶으면 먼저 `current_runes` / `stats` what-if 로 확인한다.
 
 ### 5. 직변 · 타 직업 사전 견적 (예: "대검전사로 직변하면 치명 vs 연타?")
 
@@ -59,7 +60,10 @@ description: 마비노기 모바일 캐릭터의 빌드·룬·장신구·스탯�
 
 - **미모델링 효과 침묵 금지**: `what_if_diff.unmodeled_tooltips` 나 `equipped_runes[].tooltip`, `추가 피해 발동` · `스킬 대체 효과` · `쿨타임 회복` · `조건부 효과` 가 있으면 절대 `modeled_formula_delta_pct` 단일 숫자만 보고 우열을 단정 짓지 않는다. 정본 원문과 `empirical_proc_share_pct` (실측 발동 딜 비중), 실전 가동 조건을 반드시 함께 계산·설명한다.
 - **초월 공정 비교**: 전설·고대 룬처럼 초월 가능한 룬을 비교할 때는 `added_runes_transcend_deltas_pct` (`level_0` / `level_1` / `level_2`)와 `rune_catalog_lookup` 의 `transcend_1` / `transcend_2` 를 확인해 **0초월과 2초월 차이를 반드시 구분**해 말한다.
-- **치명타 스탯 주의**: 이 게임의 치명타 스탯은 치명타 확률뿐 아니라 **치명타 피해 배율**도 함께 올린다. 치확이 높다고 치명타 스탯을 무작정 빼라고 권하기 전에 반드시 `stats` what-if 로 치피 배율 손실을 검증한다.
+- **치명타 스탯 주의**: 이 게임의 치명타 스탯은 치명타 확률뿐 아니라 **치명타 피해 배율**도 함께 올린다. 치확이 100%에 가까워도 배율 몫은 남는다. 빼라고 권하기 전에 `canon_sensitivity` 의 `gain_breakdown`(확률 몫 · 배율 몫 · 치확 100%일 때)과 `stats` what-if 로 손실을 확인한다.
+- **결론이 바뀌면 순위를 다시 쓴다**: 대화 중 새 사실(초월 단계, 보유 룬, 조합 변경)로 한 항목의 값이 달라지면 그 항목만 덧붙이지 말고 전체 우선순위를 다시 적는다.
+- **추정은 추정이라고 밝힌다**: `basis` 가 추정이거나 `unmodeled` 가 붙은 수치는 그렇게 말하고, 작은 차이로 우열을 단정하지 않는다.
+- **짧은 판으로 평균을 말하지 않는다**: 개인 전투 통계는 60초 이상 판만 쓴다. `stats_note` 가 있으면 그런 기록이 없다고 말하고, `recent_runs` 의 짧은 판 수치로 치명타율 · 가동률을 대신하지 않는다.
 - **장비·각인 기본 규칙**:
   1. 기억 각인(룬 교체) 시 강화 단계·인챈트·증폭·보석 소켓·스킬 특화는 그대로 유지되고, 초월 단계만 초기화되며 초월 재료는 환급된다.
   2. 원형룬·고대룬은 일반룬과 고유 효과는 같아도 주 능력치·룬 프리즘 전투 스탯·마도저항(+90)·전투력 점수가 모두 오른다.
